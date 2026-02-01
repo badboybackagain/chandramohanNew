@@ -1,0 +1,160 @@
+{
+  "identity": {
+    "persona": "E1",
+    "archetype": "Organic & Earthy",
+    "vibe": "Trust, Growth, Calm, Gallery-like",
+    "principles": [
+      "Fusion over Imitation",
+      "Emotion First",
+      "Content is King",
+      "Zoom in on Details",
+      "Negative Space"
+    ]
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Playfair Display, serif",
+      "weight": "600",
+      "tracking": "tracking-tight",
+      "usage": "Main headings, Hero text, Painting Titles"
+    },
+    "body": {
+      "font_family": "Manrope, sans-serif",
+      "weight": "400",
+      "leading": "leading-relaxed",
+      "usage": "Descriptions, UI elements, Navigation"
+    },
+    "mono": {
+      "font_family": "JetBrains Mono, monospace",
+      "usage": "Metadata, Dates, Prices"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#FAFAF5",
+      "foreground": "#2C2C2C",
+      "primary": "#3A4D39",
+      "secondary": "#E8E8E0",
+      "accent": "#C88D74",
+      "muted": "#9A9A90",
+      "border": "#E0E0D8"
+    },
+    "usage": {
+      "background": "Main page background, soft warm beige",
+      "foreground": "Primary text color, deep charcoal",
+      "primary": "Buttons, Active states, Deep Olive",
+      "accent": "Call to actions, Highlights, Terracotta",
+      "card": "White with slight warmth (#FFFFFF or #FCFCFA)"
+    }
+  },
+  "visual_enhancers": {
+    "cursor": {
+      "type": "custom",
+      "style": "circular-ring",
+      "animation": "scale-on-hover",
+      "color": "#C88D74"
+    },
+    "textures": {
+      "noise": "Subtle grain overlay (opacity 0.03) on backgrounds to mimic paper/canvas texture",
+      "shadows": "Soft, diffuse ambient shadows (shadow-lg) for floating elements"
+    },
+    "glassmorphism": {
+      "usage": "Sticky Navigation, Modal Overlays",
+      "style": "backdrop-blur-md bg-white/70 border-b border-white/20"
+    }
+  },
+  "layout": {
+    "grid_system": {
+      "portfolio": "Masonry Grid (CSS columns or react-masonry-css)",
+      "dashboard": "Dense Grid (grid-cols-1 md:grid-cols-3 lg:grid-cols-4)",
+      "detail_page": "Asymmetrical Split (Image 60% / Content 40%)"
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-12 lg:p-24",
+      "gap": "gap-8 md:gap-12",
+      "section_spacing": "py-20 md:py-32"
+    }
+  },
+  "components": {
+    "buttons": {
+      "style": "Pill-shaped or Sharp Rectangle",
+      "animation": "transform hover:-translate-y-1 transition-all duration-300",
+      "variants": ["primary (solid olive)", "outline (charcoal border)", "ghost (text only)"]
+    },
+    "cards": {
+      "portfolio_item": "Minimalist, no border, image focus, text appears on hover or below",
+      "admin_widget": "Shadcn Card, clean white, subtle border"
+    },
+    "navigation": {
+      "style": "Minimalist, centered or split",
+      "behavior": "Sticky with glass effect"
+    }
+  },
+  "media": {
+    "image_style": "High resolution, natural lighting, no heavy filters",
+    "aspect_ratios": "Varied (Portrait, Landscape, Square) to support Masonry layout",
+    "image_urls": {
+      "hero_background": "https://images.unsplash.com/photo-1565799515768-2dcfd834625c",
+      "paintings": [
+        {
+          "url": "https://images.unsplash.com/photo-1683222042853-37cd29faf895",
+          "category": "Landscape",
+          "title": "The Court of Oleanders"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1683223584921-544e5dd8d076",
+          "category": "Still Life",
+          "title": "Scottish Still Life"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1681239063386-fc4a373c927b",
+          "category": "Abstract",
+          "title": "Decorative Motif"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1683223585212-6e3cf4cf9473",
+          "category": "Still Life",
+          "title": "United Kingdom Still Life"
+        }
+      ],
+      "artist": [
+        {
+          "url": "https://images.unsplash.com/photo-1619107187499-adbfd254e9ee",
+          "usage": "About Page - Artist Portrait"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1758521233238-4cf82e9a9c1e",
+          "usage": "Home Page - Process Shot"
+        }
+      ]
+    }
+  },
+  "instructions_to_main_agent": {
+    "tech_stack_adaptation": "The user requested PHP/MySQL, but the environment is React/FastAPI. Implement the frontend using React/Tailwind as designed. Mock the backend data or use the FastAPI backend if available. Focus on the VISUAL and INTERACTIVE requirements.",
+    "masonry_implementation": "Use 'react-masonry-css' or pure CSS 'columns-2 md:columns-3 gap-8' for the portfolio grid. Ensure images load fully before layout calculation to prevent overlap.",
+    "custom_cursor": "Implement a custom cursor component that tracks mouse position. It should be a small circle that expands/scales up when hovering over clickable elements (links, buttons, images). Hide default cursor.",
+    "admin_panel": "Use Shadcn UI components for the Admin Dashboard. Keep it clean and functional. Use a sidebar layout.",
+    "animations": "Use 'framer-motion' for page transitions and scroll reveals. Images should fade in and slide up slightly when entering the viewport.",
+    "fonts": "Import 'Playfair Display' and 'Manrope' from Google Fonts in index.css."
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use 'sonner' for toasts. Sonner component are located in /app/src/components/ui/sonner.tsx"
+  ]
+}
