@@ -275,7 +275,7 @@ async def create_category(data: CategoryCreate, _: str = Depends(verify_token)):
         "created_at": datetime.now(timezone.utc).isoformat()
     }
     await db.categories.insert_one(category)
-    del category["_id"] if "_id" in category else None
+    category.pop("_id", None)
     category["painting_count"] = 0
     category["thumbnail"] = None
     return category
@@ -325,7 +325,7 @@ async def create_medium(data: MediumCreate, _: str = Depends(verify_token)):
         "created_at": datetime.now(timezone.utc).isoformat()
     }
     await db.mediums.insert_one(medium)
-    del medium["_id"] if "_id" in medium else None
+    medium.pop("_id", None)
     return medium
 
 @api_router.put("/mediums/{medium_id}", response_model=Medium)
@@ -472,7 +472,7 @@ async def create_painting(
     }
     
     await db.paintings.insert_one(painting)
-    del painting["_id"] if "_id" in painting else None
+    painting.pop("_id", None)
     painting["medium_name"] = medium["name"]
     painting["category_name"] = category["name"]
     
@@ -579,12 +579,12 @@ async def create_enquiry(data: EnquiryCreate):
             },
             "timestamp": enquiry["created_at"]
         }
-        async with httpx.AsyncClient() as client:
-            await client.post(WEBHOOK_URL, json=webhook_payload, timeout=5.0)
+        async with httpx.AsyncClient() as http_client:
+            await http_client.post(WEBHOOK_URL, json=webhook_payload, timeout=5.0)
     except Exception as e:
         logger.warning(f"Webhook failed: {e}")
     
-    del enquiry["_id"] if "_id" in enquiry else None
+    enquiry.pop("_id", None)
     enquiry["painting_code"] = painting.get("code_no")
     enquiry["painting_title"] = painting.get("title")
     
