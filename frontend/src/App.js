@@ -1,53 +1,130 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import React, { useState, useEffect, createContext, useContext } from "react";
+import { BrowserRouter, Routes, Route, Link, useNavigate, useParams, useLocation } from "react-router-dom";
 import axios from "axios";
+import { Toaster, toast } from "sonner";
+
+// Import pages
+import HomePage from "./pages/HomePage";
+import CategoryPage from "./pages/CategoryPage";
+import PaintingDetailPage from "./pages/PaintingDetailPage";
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminCategories from "./pages/admin/AdminCategories";
+import AdminMediums from "./pages/admin/AdminMediums";
+import AdminPaintings from "./pages/admin/AdminPaintings";
+import AdminEnquiries from "./pages/admin/AdminEnquiries";
+
+// Components
+import CustomCursor from "./components/CustomCursor";
+import Navigation from "./components/Navigation";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+export const API = `${BACKEND_URL}/api`;
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+// Auth Context
+const AuthContext = createContext(null);
+
+export const useAuth = () => useContext(AuthContext);
+
+export const AuthProvider = ({ children }) => {
+  const [token, setToken] = useState(localStorage.getItem("admin_token"));
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    helloWorldApi();
-  }, []);
+    const verifyToken = async () => {
+      if (token) {
+        try {
+          await axios.get(`${API}/auth/verify`, {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          setIsAuthenticated(true);
+        } catch (error) {
+          localStorage.removeItem("admin_token");
+          setToken(null);
+          setIsAuthenticated(false);
+        }
+      }
+      setLoading(false);
+    };
+    verifyToken();
+  }, [token]);
+
+  const login = (newToken) => {
+    localStorage.setItem("admin_token", newToken);
+    setToken(newToken);
+    setIsAuthenticated(true);
+  };
+
+  const logout = () => {
+    localStorage.removeItem("admin_token");
+    setToken(null);
+    setIsAuthenticated(false);
+  };
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
+    <AuthContext.Provider value={{ token, isAuthenticated, loading, login, logout }}>
+      {children}
+    </AuthContext.Provider>
   );
 };
 
+// Protected Route Component
+const ProtectedRoute = ({ children }) => {
+  const { isAuthenticated, loading } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!loading && !isAuthenticated) {
+      navigate("/admin/login");
+    }
+  }, [isAuthenticated, loading, navigate]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#FAFAF5]">
+        <div className="animate-spin w-8 h-8 border-2 border-[#3A4D39] border-t-transparent rounded-full"></div>
+      </div>
+    );
+  }
+
+  return isAuthenticated ? children : null;
+};
+
 function App() {
+  const [cursorEnabled, setCursorEnabled] = useState(true);
+
   return (
-    <div className="App">
+    <AuthProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
+        <div className="grain-overlay">
+          {cursorEnabled && <CustomCursor />}
+          <Toaster 
+            position="top-right" 
+            richColors 
+            toastOptions={{
+              style: {
+                fontFamily: "'Manrope', sans-serif"
+              }
+            }}
+          />
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/" element={<><Navigation /><HomePage /></>} />
+            <Route path="/category/:categoryId" element={<><Navigation /><CategoryPage /></>} />
+            <Route path="/painting/:paintingId" element={<><Navigation /><PaintingDetailPage /></>} />
+            
+            {/* Admin Routes */}
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+            <Route path="/admin/categories" element={<ProtectedRoute><AdminCategories /></ProtectedRoute>} />
+            <Route path="/admin/mediums" element={<ProtectedRoute><AdminMediums /></ProtectedRoute>} />
+            <Route path="/admin/paintings" element={<ProtectedRoute><AdminPaintings /></ProtectedRoute>} />
+            <Route path="/admin/enquiries" element={<ProtectedRoute><AdminEnquiries /></ProtectedRoute>} />
+          </Routes>
+        </div>
       </BrowserRouter>
-    </div>
+    </AuthProvider>
   );
 }
 
