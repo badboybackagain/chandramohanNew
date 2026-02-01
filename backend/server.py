@@ -196,6 +196,12 @@ async def process_and_cache_image(file_content: bytes, filename: str) -> dict:
     
     return paths
 
+# ===================== ROOT ENDPOINT =====================
+
+@api_router.get("/")
+async def root():
+    return {"message": "Artist Gallery API", "status": "running"}
+
 # ===================== AUTH ROUTES =====================
 
 @api_router.post("/auth/login", response_model=TokenResponse)
